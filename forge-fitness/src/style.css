@@ -111,9 +111,10 @@ select:focus-visible {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 48px;
-  font-size: 15px;
+  gap: 70px;
+  font-size: 16px;
   font-weight: 700;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
 .nav-links a {
@@ -602,11 +603,6 @@ footer {
   padding: 31px 26px;
 }
 
-.featured-plan {
-  border: 2px solid var(--accent);
-  background: #252f1f;
-}
-
 .plan h2 {
   font-size: 29px;
 }
@@ -669,8 +665,8 @@ footer {
 
 .trial-photo,
 .contact-photo {
-  background: #313830 url("/images/areas.png") left center / 300% 100% no-repeat;
-  aspect-ratio: 1.4;
+  background: #313830 url("/images/areas.png") left center / 340% auto no-repeat;
+  aspect-ratio: 1 / 1;
   margin-top: 30px;
 }
 
@@ -1062,4 +1058,41 @@ footer {
   .marquee-pause {
     display: none;
   }
+}
+
+@media (max-width: 760px) {
+
+  .trial-grid,
+  .form-panel form,
+  .form-panel label {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .form-panel input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: 0;
+    min-width: 100%;
+    max-width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    font-size: 16px;
+  }
+}
+
+.plan {
+  border-radius: 12px;
+  transition: transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.plan:hover,
+.plan:active,
+.plan:focus-within {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+  box-shadow: 0 0 25px rgba(201, 245, 77, 0.25);
 }
